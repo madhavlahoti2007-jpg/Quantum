@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketFlow · dark mode | AI marketing suite</title>
+    <!-- fonts & icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b0c10;  /* pure black base */
+            color: #e9f1fc;
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.5;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* floating clouds / glowing orbs effect – multiple layers */
+        .cloud-glow {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .cloud-glow div {
+            position: absolute;
+            background: radial-gradient(circle at 30% 50%, rgba(30, 144, 255, 0.12) 0%, transparent 60%);
+            border-radius: 70%;
+            filter: blur(50px);
+            animation: floatCloud 40s infinite alternate ease-in-out;
+        }
+
+        .cloud1 { width: 70vw; height: 70vh; top: 5%; left: -10%; background: radial-gradient(circle, rgba(0,180,255,0.15) 0%, transparent 70%); }
+        .cloud2 { width: 80vw; height: 80vh; bottom: 0%; right: -10%; background: radial-gradient(circle, rgba(100,255,180,0.1) 0%, transparent 70%); animation-delay: -10s; }
+        .cloud3 { width: 60vw; height: 60vh; top: 40%; left: 30%; background: radial-gradient(circle, rgba(150,100,255,0.1) 0%, transparent 70%); animation-delay: -20s; }
+        .cloud4 { width: 90vw; height: 90vh; top: -10%; right: 10%; background: radial-gradient(circle, rgba(0,200,255,0.08) 0%, transparent 70%); animation: floatCloud 35s reverse infinite; }
+
+        @keyframes floatCloud {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(6%, 4%) scale(1.08); }
+        }
+
+        /* main content layer above clouds */
+        .wrapper {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* typography floating effect */
+        h1, h2, h3, .glass-card, .stat-value, blockquote {
+            text-shadow: 0 8px 20px rgba(0,20,40,0.7), 0 0 10px rgba(0,255,200,0.2);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* glassmorphic / floating cards */
+        .glass-card {
+            background: rgba(18, 25, 35, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 200, 0.15);
+            border-radius: 40px;
+            box-shadow: 0 30px 50px -20px rgba(0,0,0,0.8), 0 0 0 1px rgba(0, 255, 200, 0.1) inset, 0 0 30px rgba(0, 160, 255, 0.3);
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 40px 60px -15px black, 0 0 0 1.5px rgba(0, 230, 200, 0.4) inset, 0 0 50px rgba(70, 180, 255, 0.5);
+            transform: translateY(-6px);
+        }
+
+        /* navigation */
+        .navbar {
+            padding: 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(0,255,200,0.15);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Syne', sans-serif;
+            background: linear-gradient(130deg, #a0f0ff, #b0ffd0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px cyan;
+        }
+
+        .nav-links a {
+            color: #eef6ff;
+            text-decoration: none;
+            margin-left: 40px;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #0ff;
+            color: white;
+            text-shadow: 0 0 8px cyan;
+        }
+
+        .cta-glow {
+            background: rgba(0, 255, 200, 0.1);
+            border: 1.5px solid #0ff;
+            border-radius: 60px;
+            padding: 10px 30px;
+            box-shadow: 0 0 15px #0ff;
+        }
+
+        /* hero section */
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin: 50px 0 100px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1 1 400px;
+        }
+
+        .hero-badge {
+            background: rgba(0,255,200,0.1);
+            border: 1px solid #0ff;
+            border-radius: 60px;
+            padding: 8px 22px;
+            display: inline-block;
+            font-weight: 600;
+            margin-bottom: 30px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 7vw, 5.2rem);
+            line-height: 1.1;
+            background: linear-gradient(to bottom, #ffffff, #b0f0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px #00ffff66;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: #c0d4ff;
+            max-width: 550px;
+            margin: 25px 0;
+        }
+
+        .btn {
+            padding: 16px 42px;
+            border-radius: 60px;
+            font-weight: 600;
+            border: none;
+            background: rgba(0,255,200,0.2);
+            color: white;
+            border: 1px solid #0ff;
+            margin-right: 20px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 20px #0ff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #0ff;
+            color: black;
+            box-shadow: 0 0 40px cyan;
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            border: 1px solid rgba(0,255,200,0.6);
+            box-shadow: none;
+        }
+
+        /* chart / sales increase visual */
+        .chart-area {
+            flex: 1 1 400px;
+            background: rgba(10, 20, 30, 0.6);
+            backdrop-filter: blur(16px);
+            border-radius: 50px;
+            padding: 30px;
+            border: 1px solid rgba(0,255,200,0.25);
+            box-shadow: 0 30px 50px -10px black, 0 0 70px #0ff2;
+        }
+
+        .chart-container {
+            width: 100%;
+        }
+
+        .bar-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 22px 0;
+        }
+
+        .bar-label {
+            width: 60px;
+            color: #a0e0ff;
+            font-weight: 500;
+        }
+
+        .bar-bg {
+            flex: 1;
+            height: 26px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 30px;
+            border: 1px solid rgba(0,255,200,0.3);
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0ff, #4af);
+            border-radius: 30px;
+            width: 0%;
+            box-shadow: 0 0 20px #0ff;
+            transition: width 0.5s;
+        }
+
+        .stat-legend {
+            display: flex;
+            justify-content: space-between;
+            color: #ccf;
+            margin-top: 10px;
+        }
+
+        .growth-badge {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #0ff, #8af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* customer review clouds (floating) */
+        .reviews-section {
+            margin: 120px 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 60px;
+            background: linear-gradient(to right, #fff, #a0f0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .review-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .review-card {
+            background: rgba(12, 22, 32, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0,255,200,0.2);
+            border-radius: 50px;
+            padding: 30px 25px;
+            width: 320px;
+            box-shadow: 0 30px 35px -15px black;
+            transition: 0.2s;
+        }
+
+        .review-card:hover {
+            border-color: #0ff;
+            box-shadow: 0 0 40px #0ff3;
+        }
+
+        .review-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #d0eeff;
+            margin: 20px 0;
+        }
+
+        .reviewer {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stars i {
+            color: #ffd966;
+            margin-right: 4px;
+        }
+
+        /* trust badges */
+        .badge-cloud {
+            background: rgba(0, 255, 200, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0,255,200,0.3);
+            border-radius: 60px;
+            padding: 15px 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* footer */
+        .footer {
+            border-top: 1px solid rgba(0,255,200,0.2);
+            padding: 50px 0 30px;
+            margin-top: 100px;
+        }
+
+        /* responsive */
+        @media (max-width: 700px) {
+            .nav-links { display: none; }
+            .wrapper { padding: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- floating cloud / glow background -->
+    <div class="cloud-glow">
+        <div class="cloud1"></div>
+        <div class="cloud2"></div>
+        <div class="cloud3"></div>
+        <div class="cloud4"></div>
+    </div>
+
+    <div class="wrapper">
+        <!-- navbar -->
+        <nav class="navbar">
+            <div class="logo">MarketFlow<span style="color: #0ff; text-shadow: 0 0 10px cyan;">◉</span></div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Products</a>
+                <a href="#">Pricing</a>
+                <a href="#">Resources</a>
+                <a href="#" class="cta-glow">Get started</a>
+            </div>
+        </nav>
+
+        <!-- hero + chart (sales increase) -->
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-cloud-moon"></i>  FLOATING INSIGHTS™</div>
+                <h1>Where data floats above the clouds</h1>
+                <p>AI-driven marketing that lifts your revenue. Customer‑centric, dark‑mode native, and ethereally fast.</p>
+                <div>
+                    <button class="btn"><i class="fas fa-chart-line"></i>  Start floating</button>
+                    <button class="btn btn-outline-dark"><i class="fas fa-play"></i>  See the mist</button>
+                </div>
+                <!-- floating mini badges -->
+                <div style="margin-top: 35px; display: flex; gap: 18px; flex-wrap: wrap;">
+                    <span class="badge-cloud"><i class="fas fa-shield-hal"></i> 256‑bit encrypted</span>
+                    <span class="badge-cloud"><i class="fas fa-cloud-moon"></i> 99.9% uptime</span>
+                </div>
+            </div>
+            <div class="chart-area">
+                <h3 style="font-size: 1.8rem; margin-bottom: 20px; ">📈 sales · floating higher</h3>
+                <div class="chart-container">
+                    <div class="bar-group">
+                        <span class="bar-label">JAN</span>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 48%;"></div></div>
+                        <span class="stat-value" style="color:#0ff;">$21k</span>
+                    </div>
+                    <div class="bar-group">
+                        <span class="bar-label">FEB</span>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 61%;"></div></div>
+                        <span class="stat-value" style="color:#0ff;">$33k</span>
+                    </div>
+                    <div class="bar-group">
+                        <span class="bar-label">MAR</span>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 79%;"></div></div>
+                        <span class="stat-value" style="color:#0ff;">$52k</span>
+                    </div>
+                    <div class="bar-group">
+                        <span class="bar-label">APR</span>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
+                        <span class="stat-value" style="color:#0ff;">$89k</span>
+                    </div>
+                </div>
+                <div class="stat-legend">
+                    <span><i class="fas fa-arrow-up" style="color: #0f0;"></i> MoM +43%</span>
+                    <span class="growth-badge">+312%</span>
+                </div>
+                <p style="margin-top: 25px; color: #b0f0ff; font-size: 1rem;"><i class="fas fa-cloud-moon"></i> projected Q3 revenue: $420k (floating above forecast)</p>
+            </div>
+        </div>
+
+        <!-- customer reviews / cloud style -->
+        <div class="reviews-section">
+            <h2 class="section-title">☁️ floating reviews · real customers</h2>
+            <div class="review-grid">
+                <div class="review-card glass-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-text">“MarketFlow increased our conversions by 170% in two months. The dark mode is stunning, like working in space.”</div>
+                    <div class="reviewer">— Layla Kim, CMO @ Nebula</div>
+                </div>
+                <div class="review-card glass-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-text">“Finally a tool that feels as futuristic as our roadmap. The floating UI and cloud charts are pure magic.”</div>
+                    <div class="reviewer">— David Park, founder DriftLabs</div>
+                </div>
+                <div class="review-card glass-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-text">“We replaced 4 dashboards with this. The sales chart alone saved us 10h/week. And it’s gorgeous.”</div>
+                    <div class="reviewer">— Sophia Chen, growth lead</div>
+                </div>
+                <div class="review-card glass-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half"></i>
+                    </div>
+                    <div class="review-text">“Clouds and data — never thought I’d love a B2B tool this much. Onboarded in 15 minutes.”</div>
+                    <div class="reviewer">— Marcus V., e‑com owner</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- more trust & second chart / uplift -->
+        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; margin: 100px 0;">
+            <div style="flex: 1 1 280px;">
+                <h2 style="font-size: 2.6rem; line-height: 1.1;">floating above the competition ☁️</h2>
+                <p style="color:#b4d0ff; margin: 25px 0;">Our AI continuously optimizes bids and creatives – see why 5,000+ brands float with us.</p>
+                <div class="badge-cloud"><i class="fas fa-cloud"></i> G2 leader spring 2025</div>
+            </div>
+            <div style="flex: 1 1 350px;" class="glass-card" style="padding: 30px;">
+                <div style="display: flex; gap: 30px; align-items: center; padding: 20px;">
+                    <div><span style="font-size: 3rem; font-weight: 800; background: linear-gradient(145deg,#0ff,#fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">2.4x</span> <br>avg ROAS</div>
+                    <div><span style="font-size: 3rem; font-weight: 800; background: linear-gradient(145deg,#8af,#0ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">82%</span> <br>faster insights</div>
+                </div>
+                <div style="width:100%; height:2px; background: linear-gradient(90deg, transparent, #0ff, transparent);"></div>
+                <p style="margin-top: 25px;"><i class="fas fa-circle-check" style="color: #0ff;"></i> real results from real clouds</p>
+            </div>
+        </div>
+
+        <!-- floating call to action with form -->
+        <div class="glass-card" style="padding: 60px 40px; max-width: 700px; margin: 80px auto; text-align: center;">
+            <h2 style="font-size: 2.8rem;">rise with the clouds</h2>
+            <p style="margin: 20px 0;">Join the dark side (literally) – get a custom floating demo + $500 ad credit.</p>
+            <form id="floatForm" style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 30px;">
+                <input type="email" placeholder="your work email" required style="padding: 18px 25px; border-radius: 60px; width: 300px; background: rgba(0,0,0,0.6); border: 1px solid #0ff; color: white; backdrop-filter: blur(4px);">
+                <button type="submit" class="btn" style="margin:0;">float up <i class="fas fa-cloud-arrow-up"></i></button>
+            </form>
+            <div style="margin-top: 30px; display: flex; gap: 30px; justify-content: center;">
+                <span><i class="fas fa-shield"></i>  SOC2</span>
+                <span><i class="fas fa-lock"></i>  encrypted</span>
+            </div>
+        </div>
+
+        <!-- footer -->
+        <div class="footer">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 50px;">
+                <div class="logo">MarketFlow☁️</div>
+                <div style="display: flex; gap: 80px; flex-wrap: wrap;">
+                    <div><h4>product</h4><p>analytics</p><p>ai generator</p></div>
+                    <div><h4>cloud</h4><p>reviews</p><p>case studies</p></div>
+                    <div><h4>legal</h4><p>privacy</p><p>security</p></div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 60px; opacity: 0.6;">© 2025 MarketFlow – floating above the rest</div>
+        </div>
+    </div>
+
+    <!-- tiny live chat floating bubble (cloud) -->
+    <div style="position: fixed; bottom: 30px; right: 30px; z-index: 200;">
+        <div style="background: rgba(0,255,200,0.2); backdrop-filter: blur(10px); border: 1.5px solid #0ff; border-radius: 80px; padding: 15px 25px; box-shadow: 0 0 40px cyan;">
+            <i class="fas fa-cloud-moon"></i>  live cloud
+        </div>
+    </div>
+
+    <script>
+        // simple form validation (floating experience)
+        document.getElementById('floatForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]');
+            if (email.value.includes('@') && email.value.includes('.')) {
+                alert('🚀 Thank you! Your floating demo will land in your inbox in seconds.');
+                email.value = '';
+            } else {
+                alert('☁️ please enter a valid email – we don’t bite.');
+            }
+        });
+
+        // optional: animate bars on load (already set)
+        window.addEventListener('load', function() {
+            // just a subtle extra glow – all static width now visible.
+        });
+    </script>
+</body>
+</html>
